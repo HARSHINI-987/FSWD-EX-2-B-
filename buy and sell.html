@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Buy and Sell Used Products</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #2C3E50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        .product-item {
+            background-color: white;
+            padding: 20px;
+            margin: 10px;
+            width: 250px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .product-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .product-item h3 {
+            color: #333;
+            margin: 10px 0;
+        }
+        .product-item p {
+            color: #666;
+        }
+        .product-item .price {
+            font-size: 18px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .product-item button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .product-item button:hover {
+            background-color: #2980b9;
+        }
+        .form-container {
+            margin: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .form-container h3 {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .form-container label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        .form-container input,
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-container button {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .form-container button:hover {
+            background-color: #2ecc71;
+        }
+        footer {
+            text-align: center;
+            background-color: #2C3E50;
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Buy and Sell Used Products</h1>
+    <p>Your marketplace for buying and selling used goods!</p>
+</header>
+
+<div class="container">
+    <!-- Product Listing -->
+    <div class="product-item">
+        <img src="laptop.jpg" alt="Laptop">
+        <h3>Used Laptop</h3>
+        <p>This is a 2-year-old laptop in great condition.</p>
+        <p class="price">$300</p>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="product-item">
+        <img src="phone.jpg" alt="Smartphone">
+        <h3>Smartphone</h3>
+        <p>Lightly used smartphone with no scratches.</p>
+        <p class="price">$150</p>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="product-item">
+        <img src="bike.jpg" alt="Bicycle">
+        <h3>Mountain Bike</h3>
+        <p>Hardly used mountain bike, excellent condition.</p>
+        <p class="price">$220</p>
+        <button>Buy Now</button>
+    </div>
+</div>
+
+<!-- Add New Product Form -->
+<div class="form-container">
+    <h3>Add Your Product for Sale</h3>
+    <form id="addProductForm">
+        <label for="productName">Product Name</label>
+        <input type="text" id="productName" name="productName" required>
+
+        <label for="productDescription">Description</label>
+        <textarea id="productDescription" name="productDescription" rows="4" required></textarea>
+
+        <label for="productPrice">Price ($)</label>
+        <input type="number" id="productPrice" name="productPrice" required>
+
+        <label for="productImage">Product Image URL</label>
+        <input type="url" id="productImage" name="productImage" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+</div>
+
+<footer>
+    <p>&copy; 2025 Buy and Sell Used Products | All Rights Reserved</p>
+</footer>
+
+<script>
+    // Simulating form submission and product addition
+    const form = document.getElementById('addProductForm');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form from reloading the page
+
+        const name = document.getElementById('productName').value;
+        const description = document.getElementById('productDescription').value;
+        const price = document.getElementById('productPrice').value;
+        const image = document.getElementById('productImage').value;
+
+        if (name && description && price && image) {
+            const newProduct = `
+            <div class="product-item">
+                <img src="${image}" alt="${name}">
+                <h3>${name}</h3>
+                <p>${description}</p>
+                <p class="price">$${price}</p>
+                <button>Buy Now</button>
+            </div>
+            `;
+
+            document.querySelector('.container').innerHTML += newProduct;
+        }
+
+        // Reset form after adding the product
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
